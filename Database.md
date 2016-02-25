@@ -1,20 +1,11 @@
-# Laravel 5 Repositories
+# Database
 
-Laravel 5 Repositories is used to abstract the data layer, making our application more flexible to maintain.
-
-[![Latest Stable Version](https://poser.pugx.org/prettus/l5-repository/v/stable)](https://packagist.org/packages/prettus/l5-repository) [![Total Downloads](https://poser.pugx.org/prettus/l5-repository/downloads)](https://packagist.org/packages/prettus/l5-repository) [![Latest Unstable Version](https://poser.pugx.org/prettus/l5-repository/v/unstable)](https://packagist.org/packages/prettus/l5-repository) [![License](https://poser.pugx.org/prettus/l5-repository/license)](https://packagist.org/packages/prettus/l5-repository)
-[![Analytics](https://ga-beacon.appspot.com/UA-61050740-1/l5-repository/readme)](https://packagist.org/packages/prettus/l5-repository)
-
-#### See versions: [1.0.*](https://github.com/andersao/l5-repository/tree/1.0.4) / [2.0.*](https://github.com/andersao/l5-repository/tree/2.0.14)
-#### Migrate to: [2.0](migration-to-2.0.md) / [2.1](migration-to-2.1.md)
+Litepie Database is used to abstract the data layer, making our application more flexible to maintain.
 
 You want to know a little more about the Repository pattern? [Read this great article](http://bit.ly/1IdmRNS).
 
 ## Table of Contents
 
-- <a href="#installation">Installation</a>
-    - <a href="#composer">Composer</a>
-    - <a href="#laravel">Laravel</a>
 - <a href="#methods">Methods</a>
     - <a href="#prettusrepositorycontractsrepositoryinterface">RepositoryInterface</a>
     - <a href="#prettusrepositorycontractsrepositorycriteriainterface">RepositoryCriteriaInterface</a>
@@ -22,13 +13,13 @@ You want to know a little more about the Repository pattern? [Read this great ar
     - <a href="#prettusrepositorycontractspresenterinterface">PresenterInterface</a>
     - <a href="#prettusrepositorycontractscriteriainterface">CriteriaInterface</a>
 - <a href="#usage">Usage</a>
-	- <a href="#create-a-model">Create a Model</a>
-	- <a href="#create-a-repository">Create a Repository</a>
-	- <a href="#generators">Generators</a>
-	- <a href="#use-methods">Use methods</a>
-	- <a href="#create-a-criteria">Create a Criteria</a>
-	- <a href="#using-the-criteria-in-a-controller">Using the Criteria in a Controller</a>
-	- <a href="#using-the-requestcriteria">Using the RequestCriteria</a>
+  - <a href="#create-a-model">Create a Model</a>
+  - <a href="#create-a-repository">Create a Repository</a>
+  - <a href="#generators">Generators</a>
+  - <a href="#use-methods">Use methods</a>
+  - <a href="#create-a-criteria">Create a Criteria</a>
+  - <a href="#using-the-criteria-in-a-controller">Using the Criteria in a Controller</a>
+  - <a href="#using-the-requestcriteria">Using the RequestCriteria</a>
 - <a href="#cache">Cache</a>
     - <a href="#cache-usage">Usage</a>
     - <a href="#cache-config">Config</a>
@@ -43,42 +34,9 @@ You want to know a little more about the Repository pattern? [Read this great ar
         - <a href="#implement-interface">Model Transformable</a>
     - <a href="#enabling-in-your-repository-1">Enabling in your Repository</a>
 
-## Installation
-
-### Composer
-
-Execute the following command to get the latest version of the package:
-
-```terminal
-	composer require prettus/l5-repository
-```
-
-### Laravel
-
-In your `config/app.php` add `Prettus\Repository\Providers\RepositoryServiceProvider::class` to the end of the `providers` array:
-
-```php
-'providers' => [
-    ...
-    Prettus\Repository\Providers\RepositoryServiceProvider::class,
-],
-```
-
-If Lumen
-
-```php
-$app->register(Prettus\Repository\Providers\LumenRepositoryServiceProvider::class);
-```
-
-Publish Configuration
-
-```shell
-php artisan vendor:publish
-```
-
 ## Methods
 
-### Prettus\Repository\Contracts\RepositoryInterface
+### Litepie\Database\Contracts\RepositoryInterface
 
 - all($columns = array('*'))
 - first($columns = array('*'))
@@ -100,7 +58,7 @@ php artisan vendor:publish
 - skipPresenter($status = true);
 
 
-### Prettus\Repository\Contracts\RepositoryCriteriaInterface
+### Litepie\Database\Contracts\RepositoryCriteriaInterface
 
 - pushCriteria(CriteriaInterface $criteria)
 - getCriteria()
@@ -108,7 +66,7 @@ php artisan vendor:publish
 - skipCriteria($status = true)
 - getFieldsSearchable()
 
-### Prettus\Repository\Contracts\CacheableInterface
+### Litepie\Database\Contracts\CacheableInterface
 
 - setCacheRepository(CacheRepository $repository)
 - getCacheRepository()
@@ -116,20 +74,20 @@ php artisan vendor:publish
 - getCacheMinutes()
 - skipCache($status = true)
 
-### Prettus\Repository\Contracts\PresenterInterface
+### Litepie\Database\Contracts\PresenterInterface
 
 - present($data);
 
-### Prettus\Repository\Contracts\Presentable
+### Litepie\Database\Contracts\Presentable
 
 - setPresenter(PresenterInterface $presenter);
 - presenter();
 
-### Prettus\Repository\Contracts\CriteriaInterface
+### Litepie\Database\Contracts\CriteriaInterface
 
 - apply($model, RepositoryInterface $repository);
 
-### Prettus\Repository\Contracts\Transformable
+### Litepie\Database\Contracts\Transformable
 
 - transform();
 
@@ -160,7 +118,7 @@ class Post extends Eloquent { // or Ardent, Or any other Model Class
 ```php
 namespace App;
 
-use Prettus\Repository\Eloquent\BaseRepository;
+use Litepie\Database\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository {
 
@@ -389,8 +347,8 @@ Criteria are a way to change the repository of the query by applying specific co
 
 ```php
 
-use Prettus\Repository\Contracts\RepositoryInterface;
-use Prettus\Repository\Contracts\CriteriaInterface;
+use Litepie\Database\Contracts\RepositoryInterface;
+use Litepie\Database\Contracts\CriteriaInterface;
 
 class MyCriteria implements CriteriaInterface {
 
@@ -426,7 +384,7 @@ class PostsController extends BaseController {
     {
         $this->repository->pushCriteria(new MyCriteria());
         $posts = $this->repository->all();
-		...
+    ...
     }
 
 }
@@ -441,7 +399,7 @@ $posts = $this->repository->getByCriteria(new MyCriteria());
 Setting the default Criteria in Repository
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
+use Litepie\Database\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository {
 
@@ -477,13 +435,13 @@ To use the Criteria in your repository, you can add a new criteria in the boot m
 ####Enabling in your Repository
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
-use Prettus\Repository\Criteria\RequestCriteria;
+use Litepie\Database\Eloquent\BaseRepository;
+use Litepie\Database\Criteria\RequestCriteria;
 
 
 class PostRepository extends BaseRepository {
 
-	/**
+  /**
      * @var array
      */
     protected $fieldSearchable = [
@@ -492,7 +450,7 @@ class PostRepository extends BaseRepository {
     ];
 
     public function boot(){
-        $this->pushCriteria(app('Prettus\Repository\Criteria\RequestCriteria'));
+        $this->pushCriteria(app('Litepie\Database\Criteria\RequestCriteria'));
         ...
     }
 
@@ -508,8 +466,8 @@ In your repository set **$fieldSearchable** with the name of the fields to be se
 
 ```php
 protected $fieldSearchable = [
-	'name',
-	'email'
+  'name',
+  'email'
 ];
 ```
 
@@ -517,20 +475,20 @@ You can set the type of condition which will be used to perform the query, the d
 
 ```php
 protected $fieldSearchable = [
-	'name'=>'like',
-	'email', // Default Condition "="
-	'your_field'=>'condition'
+  'name'=>'like',
+  'email', // Default Condition "="
+  'your_field'=>'condition'
 ];
 ```
 
 ####Enabling in your Controller
 
 ```php
-	public function index()
+  public function index()
     {
-        $this->repository->pushCriteria(app('Prettus\Repository\Criteria\RequestCriteria'));
+        $this->repository->pushCriteria(app('Litepie\Database\Criteria\RequestCriteria'));
         $posts = $this->repository->all();
-		...
+    ...
     }
 ```
 
@@ -659,9 +617,9 @@ Add a layer of cache easily to your repository
 Implements the interface CacheableInterface and use CacheableRepository Trait.
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
-use Prettus\Repository\Contracts\CacheableInterface;
-use Prettus\Repository\Traits\CacheableRepository;
+use Litepie\Database\Eloquent\BaseRepository;
+use Litepie\Database\Contracts\CacheableInterface;
+use Litepie\Database\Traits\CacheableRepository;
 
 class PostRepository extends BaseRepository implements CacheableInterface {
 
@@ -723,9 +681,9 @@ You can change the cache settings in the file *config/repository.php* and also d
 It is possible to override these settings directly in the repository.
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
-use Prettus\Repository\Contracts\CacheableInterface;
-use Prettus\Repository\Traits\CacheableRepository;
+use Litepie\Database\Eloquent\BaseRepository;
+use Litepie\Database\Contracts\CacheableInterface;
+use Litepie\Database\Traits\CacheableRepository;
 
 class PostRepository extends BaseRepository implements CacheableInterface {
 
@@ -797,8 +755,8 @@ class PostValidator extends LaravelValidator {
 ##### Enabling Validator in your Repository
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
-use Prettus\Repository\Criteria\RequestCriteria;
+use Litepie\Database\Eloquent\BaseRepository;
+use Litepie\Database\Criteria\RequestCriteria;
 
 class PostRepository extends BaseRepository {
 
@@ -828,8 +786,8 @@ class PostRepository extends BaseRepository {
 Alternatively, instead of using a class to define its validation rules, you can set your rules directly into the rules repository property, it will have the same effect as a Validation class.
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
-use Prettus\Repository\Criteria\RequestCriteria;
+use Litepie\Database\Eloquent\BaseRepository;
+use Litepie\Database\Criteria\RequestCriteria;
 use Prettus\Validator\Contracts\ValidatorInterface;
 
 class PostRepository extends BaseRepository {
@@ -913,7 +871,7 @@ The command will prompt you for creating a Transformer too if you haven't alread
 ###### Create a Presenter
 
 ```php
-use Prettus\Repository\Presenter\FractalPresenter;
+use Litepie\Database\Presenter\FractalPresenter;
 
 class PostPresenter extends FractalPresenter {
 
@@ -932,7 +890,7 @@ class PostPresenter extends FractalPresenter {
 ###### Enabling in your Repository
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
+use Litepie\Database\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository {
 
@@ -956,13 +914,13 @@ $this->repository->setPresenter("App\\Presenter\\PostPresenter");
 If you recorded a presenter and sometime used the `skipPresenter()` method or simply you do not want your result is not changed automatically by the presenter.
 You can implement Presentable interface on your model so you will be able to present your model at any time. See below:
 
-In your model, implement the interface `Prettus\Repository\Contracts\Presentable` and `Prettus\Repository\Traits\PresentableTrait`
+In your model, implement the interface `Litepie\Database\Contracts\Presentable` and `Litepie\Database\Traits\PresentableTrait`
 
 ```php
 namespace App;
 
-use Prettus\Repository\Contracts\Presentable;
-use Prettus\Repository\Traits\PresentableTrait;
+use Litepie\Database\Contracts\Presentable;
+use Litepie\Database\Traits\PresentableTrait;
 
 class Post extends Eloquent implements Presentable {
 
@@ -982,7 +940,7 @@ There, now you can submit your Model individually, See an example:
 
 ```php
 $repository = app('App\PostRepository');
-$repository->setPresenter("Prettus\\Repository\\Presenter\\ModelFractalPresenter");
+$repository->setPresenter("Litepie\\Database\\Presenter\\ModelFractalPresenter");
 
 //Getting the result transformed by the presenter directly in the search
 $post = $repository->find(1);
@@ -1002,7 +960,7 @@ print_r( $post->presenter() ); //It produces an output as array
 You can skip the presenter at every visit and use it on demand directly into the model, for it set the `$skipPresenter` attribute to true in your repository:
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
+use Litepie\Database\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository {
 
@@ -1025,7 +983,7 @@ class PostRepository extends BaseRepository {
 ```php
 namespace App;
 
-use Prettus\Repository\Contracts\Transformable;
+use Litepie\Database\Contracts\Transformable;
 
 class Post extends Eloquent implements Transformable {
      ...
@@ -1045,10 +1003,10 @@ class Post extends Eloquent implements Transformable {
 
 ###### Enabling in your Repository
 
-`Prettus\Repository\Presenter\ModelFractalPresenter` is a Presenter default for Models implementing Transformable
+`Litepie\Database\Presenter\ModelFractalPresenter` is a Presenter default for Models implementing Transformable
 
 ```php
-use Prettus\Repository\Eloquent\BaseRepository;
+use Litepie\Database\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository {
 
@@ -1056,7 +1014,7 @@ class PostRepository extends BaseRepository {
 
     public function presenter()
     {
-        return "Prettus\\Repository\\Presenter\\ModelFractalPresenter";
+        return "Litepie\\Database\\Presenter\\ModelFractalPresenter";
     }
 }
 ```
@@ -1064,7 +1022,7 @@ class PostRepository extends BaseRepository {
 Or enable it in your controller with
 
 ```php
-$this->repository->setPresenter("Prettus\\Repository\\Presenter\\ModelFractalPresenter");
+$this->repository->setPresenter("Litepie\\Database\\Presenter\\ModelFractalPresenter");
 ```
 
 ### Skip Presenter defined in the repository
