@@ -1,6 +1,4 @@
-# Form
-
-### Introduction
+## Introduction
 
 Form aims to rethink elegantly form creation by transforming each field into its own model, with its own methods and attributes. This means that you can do this sort of stuff :
 
