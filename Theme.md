@@ -1,5 +1,3 @@
-## Theme Management for Lavalite CMS
-
 ## Usage
 
 Theme has many features to help you get started with Laravel
