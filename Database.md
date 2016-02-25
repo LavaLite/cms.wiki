@@ -1,5 +1,3 @@
-# Database
-
 Litepie Database is used to abstract the data layer, making our application more flexible to maintain.
 
 You want to know a little more about the Repository pattern? [Read this great article](http://bit.ly/1IdmRNS).
