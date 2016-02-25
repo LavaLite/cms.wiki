@@ -1,5 +1,3 @@
-# Localization
-
 Easy i18n localization for lavalite CMS.
 
 
