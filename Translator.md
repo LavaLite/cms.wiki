@@ -1,18 +1,10 @@
-# Laravel Localization
+# Localization
 
-[![Join the chat at https://gitter.im/mcamara/laravel-localization](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mcamara/laravel-localization?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
-[![Latest Stable Version](https://poser.pugx.org/mcamara/laravel-localization/version.png)](https://packagist.org/packages/mcamara/laravel-localization) [![Total Downloads](https://poser.pugx.org/mcamara/laravel-localization/d/total.png)](https://packagist.org/packages/mcamara/laravel-localization) [![Build Status](https://travis-ci.org/mcamara/laravel-localization.png)](https://travis-ci.org/mcamara/laravel-localization)
-
-Easy i18n localization for Laravel, an useful tool to combine with Laravel localization classes.
+Easy i18n localization for lavalite CMS.
 
 
 ## Table of Contents
 
-- <a href="#installation">Installation</a>
-    - <a href="#composer">Composer</a>
-    - <a href="#manually">Manually</a>
-    - <a href="#laravel">Laravel</a>
 - <a href="#usage">Usage</a>
     - <a href="#middleware">Middleware</a>
     - <a href="#sessions">Sessions</a>
@@ -23,52 +15,6 @@ Easy i18n localization for Laravel, an useful tool to combine with Laravel local
     - <a href="#service-providers">Service providers</a>
 - <a href="#changelog">Changelog</a>
 - <a href="#license">License</a>
-
-## Laravel compatibility
-
-Laravel 5 is released!!
-
- Laravel      | laravel-localization
-:-------------|:----------
- 4.0.x        | 0.13.x
- 4.1.x        | 0.13.x
- 4.2.x        | 0.15.x
- 5.0.x/5.1.x  | 1.0.x
- 5.2.x        | 1.1.x
-
-## Installation
-
-### Composer
-
-Add Laravel Localization to your `composer.json` file.
-
-    "mcamara/laravel-localization": "1.1.*"
-
-Run `composer install` to get the latest version of the package.
-
-### Manually
-
-It's recommended that you use Composer, however you can download and install from this repository.
-
-### Laravel
-
-Laravel Localization comes with a service provider for Laravel. You'll need to add it to your `composer.json` as mentioned in the above steps, then register the service provider with your application.
-
-Open `config/app.php` and find the `providers` key. Add `LaravelLocalizationServiceProvider` to the array.
-
-```php
-	...
-	Mcamara\LaravelLocalization\LaravelLocalizationServiceProvider::class
-	...
-```
-
-You can also add an alias to the list of class aliases in the same file.
-
-```php
-	...
-	'LaravelLocalization'	=> Mcamara\LaravelLocalization\Facades\LaravelLocalization::class
-	...
-```
 
 ## Usage
 
@@ -470,51 +416,4 @@ Be sure to pass the locale and the attributes as parameters to the closure. You 
 
 ### Config Files
 
-In order to edit the default configuration for this package you may execute:
-
-```
-php artisan vendor:publish --provider="Mcamara\LaravelLocalization\LaravelLocalizationServiceProvider"
-```
-
-After that, `config/laravellocalization.php` will be created. Inside this file you will find all the fields that can be edited in this package.
-
-### Service Providers
-
-Otherwise, you can use `ConfigServiceProviders` (check <a href="https://raw.githubusercontent.com/mcamara/laravel-localization/master/src/config/config.php">this file</a> for more info).
-
-For example, editing the default config service provider that Laravel loads when it's installed. This file is placed in `app/providers/ConfigServicePovider.php` and would look like this:
-
-```php
-	<?php namespace App\Providers;
-
-	use Illuminate\Support\ServiceProvider;
-
-	class ConfigServiceProvider extends ServiceProvider {
-		public function register()
-		{
-			config([
-				'laravellocalization.supportedLocales' => [
-					'ace' => array( 'name' => 'Achinese', 'script' => 'Latn', 'native' => 'Aceh' ),
-					'ca'  => array( 'name' => 'Catalan', 'script' => 'Latn', 'native' => 'català' ),
-					'en'  => array( 'name' => 'English', 'script' => 'Latn', 'native' => 'English' ),
-				],
-
-				'laravellocalization.useAcceptLanguageHeader' => true,
-
-				'laravellocalization.hideDefaultLocaleInURL' => true
-			]);
-		}
-
-	}
-```
-
-This config would add Catalan and Achinese as languages and override any other previous supported locales and all the other options in the package.
-
-You can create your own config providers and add them on your application config file (check the providers array in `config/app.php`).
-
-## Changelog
-View changelog here -> [changelog](CHANGELOG.md)
-
-## License
-
-Laravel Localization is an open-sourced laravel package licensed under the MIT license
+In order to edit the default configuration for this package you may edit `config/tarns.php`. Inside this file you will find all the fields that can be configured.
