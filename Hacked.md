@@ -1,1 +1,1 @@
-<img border="0" src="https://seken.co.id/assets/uploads/post/Monkey-de-Luffy-One-Piece-81.jpg" width="280" height="240"> </center> <h1> Hacked By Mister_D Ft Calara &#10084;</h1><u>wew</u>
+<img border="0" src="https://seken.co.id/assets/uploads/post/Monkey-de-Luffy-One-Piece-81.jpg" width="280" height="240"> </center> <h1> Hacked By Mister_D Ft Calara &#10084;</h1><marquee>wew</marquee>
